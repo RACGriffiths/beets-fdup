@@ -1,6 +1,9 @@
 """End-to-end tests: run `beet fdup` against a temporary library, the way a user would."""
 
+import re
+
 import pytest
+from beets.dbcore import InvalidQueryError
 from beets.ui import UserError
 
 # Machine-readable output: groups: each group's titles, groups separated by blank lines; --by-track: each source item's
@@ -109,6 +112,23 @@ def test_two_queries(beets_env, capsys):
 def test_two_queries_with_against_all_is_an_error(beets_env, capsys):
     with pytest.raises(UserError):
         fdup(beets_env, capsys, "--against-all", "year:..1980", "~~~", "year:1980..")
+
+
+@pytest.mark.parametrize("args", [
+    ["year:..abc"],
+    ["--against-all", "year:..abc"],
+    ["year:..1980", "~~~", "year:..abc"],
+    ["title::("],                           # invalid regular expression
+])
+def test_invalid_query_is_an_error_as_in_beet_ls(beets_env, capsys, args):
+    """beet reports an InvalidQueryError as "invalid query: ..." (as for `beet ls year:..abc`). The error beets'
+    query parser raises would be printed as a traceback."""
+    add(beets_env, ("ABBA", "Waterloo"), year=1974)
+    query = args[-1]
+    with pytest.raises(InvalidQueryError, match=re.escape(query)):
+        beets_env.run_command("ls", query)
+    with pytest.raises(InvalidQueryError, match=re.escape(query)):
+        fdup(beets_env, capsys, *args)
 
 
 def test_exact_key_read_from_the_library(beets_env, capsys):
