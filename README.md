@@ -156,8 +156,8 @@ Each track is printed after a tree-style prefix, formatted with `output.format` 
 - `$fdup_versions`: with `--by-track`, the version labels that differ between a duplicate and the track above it, in
   the same form as `$fdup_labels` (empty on the track's own line, and in groups).
 
-Computed fields such as `$filesize` aren't available, and nor are `%aunique{}`, `%sunique{}` and `%ifdef{}`, which need
-the whole item or the library.
+Computed fields such as `$filesize` aren't available, and nor are `%aunique{}`, `%sunique{}`, `%tunique{}` and
+`%ifdef{}`, which need the whole item or the library.
 
 ### Sorting
 
@@ -389,7 +389,7 @@ python3 -m venv .venv
 ```
 
 CI (`.github/workflows/ci.yml`) runs the tests on every push and pull request, and weekly, with the oldest supported
-versions (Python 3.11, beets 2.10, numpy 2.0) and with the latest beets on Python 3.12 to 3.14, runs ruff, and builds
+versions (Python 3.11, beets 2.10, numpy 2.0) and with the latest beets on Python 3.12 to 3.15, runs ruff, and builds
 the package. `.github/workflows/beets-dev.yml` also runs the tests weekly against beets' development branch, to find
 beets changes that break fdup before they're released: when they fail, it opens an issue. Pushing a version tag
 publishes that version to PyPI (`.github/workflows/release.yml`, which describes the steps).
