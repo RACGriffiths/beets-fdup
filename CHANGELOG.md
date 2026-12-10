@@ -5,6 +5,8 @@ All notable changes to beets-fdup are listed here. Versions follow [semantic ver
 ## Unreleased
 
 - Tested with beets 2.15 (no changes were needed) and Python 3.15.
+- An invalid query, such as `year:..abc`, is reported as `invalid query: ...`, as `beet ls` does, instead of
+  with a traceback.
 
 ## 0.1.0 (2026-11-18)
 

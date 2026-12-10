@@ -12,7 +12,8 @@ from typing import Any
 
 import beets
 from beets import context, plugins
-from beets.dbcore import AndQuery, Query, types
+from beets.dbcore import AndQuery, InvalidQueryError, Query, types
+from beets.dbcore.query import InvalidQueryArgumentValueError
 from beets.library import Item, Library, parse_query_parts
 from beets.library.fields import TYPE_BY_FIELD
 from beets.library.models import DefaultTemplateFunctions
@@ -93,7 +94,11 @@ def fetch_items(lib: Library, fields: set[str], args: list[str] | None = None) -
 
     # Like lib.items(): resolve path queries and stored (relative) paths against this library's directory.
     with context.music_dir(lib.directory):
-        query = parse_query_parts(args, Item)[0] if args else AndQuery([])
+        try:
+            query = parse_query_parts(args, Item)[0] if args else AndQuery([])
+        except InvalidQueryArgumentValueError as exc:
+            # As lib.items() does, so that beet reports it as "invalid query: ...", not with a traceback.
+            raise InvalidQueryError(args, exc) from exc
         from_, where, params, slow = _sql_filter(query)
 
         # Slow parts are checked on Items built from just the fields they need, unless they use computed fields
