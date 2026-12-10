@@ -2,6 +2,10 @@
 
 All notable changes to beets-fdup are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- Tested with beets 2.15 (no changes were needed) and Python 3.15.
+
 ## 0.1.0 (2026-11-18)
 
 First public release.
